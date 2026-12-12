@@ -1,10 +1,10 @@
-name: Build e teste — Horizon Earth integrado
+name: Build e testes — HorizonSoftware
 
 on:
   push:
     branches:
-      - feature/ycarus-integracao-final
-      - fix/jar-autonomo-cadastro
+      - main
+      - develop
   pull_request:
     branches:
       - main
@@ -39,12 +39,12 @@ jobs:
         run: mvn --batch-mode --no-transfer-progress clean verify
 
       - name: Verificar classes, recursos e banco dentro do JAR
-        run: java -jar target/horizon-earth-3.0.3.jar --smoke-test
+        run: java -jar target/horizonsoftware-3.0.3.jar --smoke-test
 
       - name: Publicar JAR da plataforma
         uses: actions/upload-artifact@v4
         with:
-          name: horizon-earth-3.0.3-${{ runner.os }}
-          path: target/horizon-earth-3.0.3.jar
+          name: horizonsoftware-3.0.3-${{ runner.os }}
+          path: target/horizonsoftware-3.0.3.jar
           if-no-files-found: error
           retention-days: 14
