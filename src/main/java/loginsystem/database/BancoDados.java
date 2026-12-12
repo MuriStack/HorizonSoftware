@@ -8,7 +8,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 /**
- * Banco local embutido do Horizon Earth.
+ * Banco local embutido do HorizonSoftware.
  *
  * A primeira execução cria automaticamente as tabelas de autenticação e agenda.
  * Os dados ficam na pasta pessoal do usuário, sem exigir MySQL, Docker ou scripts SQL.
@@ -89,16 +89,28 @@ public final class BancoDados {
         }
 
         try {
-            Path pastaDados = Path.of(
+            Path pastaAtual = Path.of(
+                    System.getProperty("user.home"),
+                    ".horizonsoftware",
+                    "data").toAbsolutePath().normalize();
+            Path pastaAntiga = Path.of(
                     System.getProperty("user.home"),
                     ".horizon-earth",
                     "data").toAbsolutePath().normalize();
 
-            Files.createDirectories(pastaDados);
+            Path arquivoAtual = pastaAtual.resolve("horizonsoftware");
+            Path arquivoAntigo = pastaAntiga.resolve("horizon-earth");
+            Path arquivoBanco;
 
-            String arquivo = pastaDados.resolve("horizon-earth")
-                    .toString()
-                    .toString().replace((char) 92, '/');
+            if (Files.exists(Path.of(arquivoAntigo + ".mv.db"))
+                    && !Files.exists(Path.of(arquivoAtual + ".mv.db"))) {
+                arquivoBanco = arquivoAntigo;
+            } else {
+                Files.createDirectories(pastaAtual);
+                arquivoBanco = arquivoAtual;
+            }
+
+            String arquivo = arquivoBanco.toString().replace((char) 92, '/');
 
             return "jdbc:h2:file:" + arquivo
                     + ";MODE=MySQL"
@@ -107,7 +119,7 @@ public final class BancoDados {
                     + ";LOCK_TIMEOUT=10000";
         } catch (Exception e) {
             throw new SQLException(
-                    "Não foi possível preparar a pasta local de dados do Horizon Earth.", e);
+                    "Não foi possível preparar a pasta local de dados do HorizonSoftware.", e);
         }
     }
 }

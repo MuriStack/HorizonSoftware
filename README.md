@@ -1,88 +1,90 @@
-# Horizon Earth — Aplicação integrada (v3.0.3)
+# HorizonSoftware
 
-Aplicação desktop JavaFX que reúne os três projetos da equipe em um único programa: autenticação de usuários, exploração do globo 3D e agenda de contatos.
+Aplicação desktop desenvolvida em Java e JavaFX que reúne autenticação de usuários, exploração interativa de um globo 3D, consulta meteorológica e gerenciamento de contatos em uma única interface.
 
-## O que está integrado
-- LoginSystem: cadastro e login local, sessão do usuário e autenticação Google opcional com OAuth 2.0/PKCE.
-- HorizonSoftware: globo 3D, busca de cidades/países, clima atual, previsão de sete dias e marcadores.
-- Agenda de Contatos: cadastro, pesquisa, edição e remoção de contatos.
+## Funcionalidades
 
-O login é a porta de entrada. Depois de autenticar, o usuário chega a uma única janela com as abas Globo 3D e Agenda de contatos. A opção Sair encerra a sessão e retorna à tela de autenticação.
+- Cadastro e autenticação local de usuários.
+- Login opcional com Google por OAuth 2.0.
+- Globo 3D interativo com busca de cidades e países.
+- Consulta meteorológica e previsão usando a API Open-Meteo.
+- Histórico local de lugares pesquisados.
+- Agenda de contatos com cadastro, pesquisa, edição e remoção.
+- Persistência local de contas e contatos usando H2.
 
-## Para executar o aplicativo
-O pacote distribuído contém as dependências Java, JavaFX e o banco local H2. Não é necessário instalar MySQL, Docker, Maven, configurar senhas de banco ou executar scripts SQL.
+## Tecnologias
 
-Único requisito externo: Java Runtime (JRE) 17 ou superior instalado no computador.
+- Java 17
+- JavaFX 21
+- Maven
+- H2 Database
+- Gson
+- JUnit 5
+- Open-Meteo API
+- OAuth 2.0
 
-Para o arquivo `.jar` rodar, vá em **Actions** no repositório e baixe:
-- `horizon-earth-3.0.3-Linux` no caso de macOS/Linux
-- `horizon-earth-3.0.3-windows` para Windows
+## Requisitos
 
-Depois do download, extraia o arquivo (se necessário), abra um terminal na pasta onde está o arquivo e execute:
+- JDK 17 ou superior.
+- Maven 3.8 ou superior.
+- Conexão com a internet para pesquisar locais, consultar o clima e utilizar o login Google.
 
-Windows
+Não é necessário instalar MySQL ou Docker. O banco H2 é criado automaticamente pelo aplicativo.
+
+## Executar
+
+Na raiz do projeto, execute:
+
 ```bash
-java -jar horizon-earth-3.0.3.jar
+mvn clean javafx:run
 ```
 
-Linux / macOS
-```bash
-java -jar horizon-earth-3.0.3.jar
-```
+## Testar e gerar o JAR
 
-Use o pacote gerado para o mesmo sistema operacional do computador. O CI publica um JAR para Windows e outro para Linux, pois o JavaFX inclui componentes nativos específicos da plataforma.
-
-## Banco de dados automático
-No primeiro uso, o aplicativo cria automaticamente as tabelas de login e de contatos. Os dados ficam salvos localmente na pasta do usuário:
-- Windows: `%USERPROFILE%\.horizon-earth\data`
-- Linux: `~/.horizon-earth/data`
-
-O banco é persistente: fechar e abrir o programa novamente não apaga contas nem contatos. Não há servidor externo para configurar.
-
-Os arquivos em `database/login/` e `database/agenda/` documentam a estrutura criada pelo próprio aplicativo. Não precisam ser executados manualmente.
-
-## Login com Google (opcional)
-O cadastro e o login tradicionais funcionam sem configurar serviços externos. A autenticação Google é opcional e exige credenciais OAuth 2.0 próprias do tipo Aplicativo para computador (Desktop). Sem essas credenciais, basta usar usuário e senha.
-
-## Globo e dados meteorológicos
-A pesquisa de locais e a consulta meteorológica precisam de conexão com a internet. O banco local, o cadastro, o login tradicional e a Agenda não precisam de internet depois que o JAR e o Java estiverem disponíveis.
-
-## Testes e geração do JAR (desenvolvimento)
-Para compilar e executar os testes automatizados:
 ```bash
 mvn --batch-mode clean verify
 ```
 
-O arquivo é gerado em:
+O JAR será gerado em:
+
 ```text
-target/horizon-earth-3.0.3.jar
+target/horizonsoftware-3.0.3.jar
 ```
 
-O smoke test valida classes, recursos e a inicialização real das tabelas do banco empacotado:
+Para executar o pacote:
+
 ```bash
-java -jar target/horizon-earth-3.0.3.jar --smoke-test
+java -jar target/horizonsoftware-3.0.3.jar
 ```
 
-Resultado esperado:
-```text
-HORIZON_DATABASE_OK
-HORIZON_SMOKE_TEST_OK
+A verificação de inicialização do pacote pode ser executada com:
+
+```bash
+java -jar target/horizonsoftware-3.0.3.jar --smoke-test
 ```
 
-## Estrutura principal
+## Configurar o login Google
+
+O cadastro e o login tradicionais funcionam sem serviços externos. Para habilitar o login Google, configure suas próprias credenciais OAuth 2.0 do tipo Aplicativo para computador.
+
+Use `resources/google.properties.example` como modelo e crie `resources/google.properties` com suas credenciais. Esse arquivo não deve ser enviado ao repositório.
+
+## Dados e privacidade
+
+As contas, os contatos e o histórico de pesquisas são armazenados localmente em `.horizonsoftware`, na pasta pessoal do usuário. Instalações anteriores continuam reconhecendo os arquivos já existentes em `.horizon-earth`, preservando os dados. O aplicativo não exige um servidor de banco de dados externo. As consultas de localização e meteorologia enviam solicitações aos serviços externos correspondentes.
+
+## Estrutura
+
 ```text
 src/main/java/
-├── br/edu/principal/                 # Aplicação e globo 3D
-├── loginsystem/                      # Autenticação, sessão e banco local
-└── com/mycompany/agendacontatos/     # Agenda de contatos
+├── br/edu/principal/              # Globo 3D e serviços meteorológicos
+├── loginsystem/                   # Autenticação e sessão
+└── com/mycompany/agendacontatos/  # Agenda de contatos
 
-resources/
-├── icons/                            # Ícones do login e do Horizon
-├── images/                           # Imagens
-├── style.css                         # Estilo do login
-└── com/mycompany/agendacontatos/     # FXML, CSS e imagens da Agenda
-
-database/
-├── login/                            # Documentação do esquema de usuários
-└── agenda/                           # Documentação do esquema de contatos
+resources/                         # FXML, CSS, ícones e imagens
+database/                          # Esquemas e exemplos de dados
 ```
+
+## Licença
+
+Consulte o arquivo [LICENSE](LICENSE).

@@ -23,7 +23,7 @@ import loginsystem.util.Alertas;
 import loginsystem.util.Recursos;
 
 /**
- * Tela de login do Horizon Earth.
+ * Tela de login do HorizonSoftware.
  * Só entra quem já está cadastrado no banco; quem não tem conta
  * usa o link "Cadastre-se" (TelaCadastro).
  */

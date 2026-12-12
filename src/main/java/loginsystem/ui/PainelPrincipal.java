@@ -39,7 +39,7 @@ public class PainelPrincipal {
     }
 
     public void mostrar(Stage stage) {
-        Label titulo = new Label("Horizon Earth");
+        Label titulo = new Label("HorizonSoftware");
         titulo.setStyle("-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #eaf2ff;");
 
         Label usuario = new Label("Conectado como " + sessao.getUsuario()
@@ -84,7 +84,7 @@ public class PainelPrincipal {
         raiz.setStyle("-fx-background-color: #0b1118;");
 
         Scene cena = new Scene(raiz, 1200, 780);
-        stage.setTitle("Horizon Earth");
+        stage.setTitle("HorizonSoftware");
         stage.setMinWidth(1000);
         stage.setMinHeight(680);
         stage.setResizable(true);

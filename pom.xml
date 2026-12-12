@@ -4,13 +4,13 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>br.edu</groupId>
-    <artifactId>horizon-earth</artifactId>
+    <groupId>com.muristack</groupId>
+    <artifactId>horizonsoftware</artifactId>
     <version>3.0.3</version>
     <packaging>jar</packaging>
 
-    <name>Horizon Earth Integrado</name>
-    <description>Aplicação desktop integrada com autenticação, globo 3D e agenda de contatos.</description>
+    <name>HorizonSoftware</name>
+    <description>Aplicação desktop integrada com autenticação, globo 3D, dados meteorológicos e agenda de contatos.</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -55,7 +55,7 @@
     </dependencies>
 
     <build>
-        <finalName>horizon-earth-${project.version}</finalName>
+        <finalName>horizonsoftware-${project.version}</finalName>
         <resources>
             <resource>
                 <directory>resources</directory>
@@ -74,7 +74,6 @@
                     <release>${maven.compiler.release}</release>
                 </configuration>
             </plugin>
-
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
@@ -83,7 +82,6 @@
                     <useModulePath>false</useModulePath>
                 </configuration>
             </plugin>
-
             <plugin>
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-maven-plugin</artifactId>
@@ -96,7 +94,6 @@
                     </options>
                 </configuration>
             </plugin>
-
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>

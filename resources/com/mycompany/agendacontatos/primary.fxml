@@ -37,7 +37,7 @@
                             <image><Image url="@images/fundo.png" /></image>
                             <viewport><Rectangle2D minX="245" minY="45" width="765" height="765" /></viewport>
                         </ImageView>
-                        <Label styleClass="marca-logo" text="Horizon Earth" />
+                        <Label styleClass="marca-logo" text="HorizonSoftware" />
                     </VBox>
                 </HBox>
             </HBox>
@@ -130,7 +130,7 @@
         <HBox alignment="CENTER_LEFT" spacing="14" styleClass="rodape">
             <Label fx:id="totalContatos" styleClass="contador-rodape" text="0 cadastrados" />
             <Label styleClass="rodape-texto"
-                   text="Horizon Earth  ·  Selecione um contato para editar ou remover." />
+                   text="HorizonSoftware  ·  Selecione um contato para editar ou remover." />
         </HBox>
     </bottom>
 </BorderPane>
