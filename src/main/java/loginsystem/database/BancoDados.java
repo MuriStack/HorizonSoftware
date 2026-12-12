@@ -89,16 +89,28 @@ public final class BancoDados {
         }
 
         try {
-            Path pastaDados = Path.of(
+            Path pastaAtual = Path.of(
+                    System.getProperty("user.home"),
+                    ".horizonsoftware",
+                    "data").toAbsolutePath().normalize();
+            Path pastaAntiga = Path.of(
                     System.getProperty("user.home"),
                     ".horizon-earth",
                     "data").toAbsolutePath().normalize();
 
-            Files.createDirectories(pastaDados);
+            Path arquivoAtual = pastaAtual.resolve("horizonsoftware");
+            Path arquivoAntigo = pastaAntiga.resolve("horizon-earth");
+            Path arquivoBanco;
 
-            String arquivo = pastaDados.resolve("horizon-earth")
-                    .toString()
-                    .toString().replace((char) 92, '/');
+            if (Files.exists(Path.of(arquivoAntigo + ".mv.db"))
+                    && !Files.exists(Path.of(arquivoAtual + ".mv.db"))) {
+                arquivoBanco = arquivoAntigo;
+            } else {
+                Files.createDirectories(pastaAtual);
+                arquivoBanco = arquivoAtual;
+            }
+
+            String arquivo = arquivoBanco.toString().replace((char) 92, '/');
 
             return "jdbc:h2:file:" + arquivo
                     + ";MODE=MySQL"

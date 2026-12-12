@@ -71,7 +71,7 @@ Use `resources/google.properties.example` como modelo e crie `resources/google.p
 
 ## Dados e privacidade
 
-As contas, os contatos e o histórico de pesquisas são armazenados localmente no computador. O aplicativo não exige um servidor de banco de dados externo. As consultas de localização e meteorologia enviam solicitações aos serviços externos correspondentes.
+As contas, os contatos e o histórico de pesquisas são armazenados localmente em `.horizonsoftware`, na pasta pessoal do usuário. Instalações anteriores continuam reconhecendo os arquivos já existentes em `.horizon-earth`, preservando os dados. O aplicativo não exige um servidor de banco de dados externo. As consultas de localização e meteorologia enviam solicitações aos serviços externos correspondentes.
 
 ## Estrutura
 

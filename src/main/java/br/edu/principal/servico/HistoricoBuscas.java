@@ -20,7 +20,13 @@ public class HistoricoBuscas {
     private final Gson gson = new Gson();
 
     public HistoricoBuscas() {
-        this(Path.of(System.getProperty("user.home"), ".horizon-earth", "recentes.json"));
+        this(caminhoArquivo());
+    }
+
+    private static Path caminhoArquivo() {
+        Path atual = Path.of(System.getProperty("user.home"), ".horizonsoftware", "recentes.json");
+        Path antigo = Path.of(System.getProperty("user.home"), ".horizon-earth", "recentes.json");
+        return Files.exists(atual) || !Files.exists(antigo) ? atual : antigo;
     }
 
     HistoricoBuscas(Path arquivo) {
