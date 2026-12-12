@@ -40,7 +40,7 @@ import loginsystem.ui.PainelPrincipal;
 import loginsystem.ui.TelaLogin;
 
 /**
- * Entrada única do Horizon Earth.
+ * Entrada única do HorizonSoftware.
  * A autenticação abre o painel integrado com o globo e a agenda.
  */
 public class Main extends Application {
@@ -59,7 +59,7 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) {
-        stage.setTitle("Horizon Earth");
+        stage.setTitle("HorizonSoftware");
         stage.setMinWidth(1100);
         stage.setMinHeight(720);
         mostrarLogin(stage);
@@ -100,7 +100,7 @@ public class Main extends Application {
 
         barra = new BarraBusca(geocodificacao, this::escolher);
 
-        Label nomeDoProjeto = new Label("Horizon Earth");
+        Label nomeDoProjeto = new Label("HorizonSoftware");
         nomeDoProjeto.setFont(Font.font(null, FontWeight.BOLD, 22));
         nomeDoProjeto.setTextFill(Color.web("#eaf2ff"));
         HBox topo = new HBox(24, nomeDoProjeto, barra);

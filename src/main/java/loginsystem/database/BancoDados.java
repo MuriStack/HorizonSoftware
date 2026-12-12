@@ -8,7 +8,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 /**
- * Banco local embutido do Horizon Earth.
+ * Banco local embutido do HorizonSoftware.
  *
  * A primeira execução cria automaticamente as tabelas de autenticação e agenda.
  * Os dados ficam na pasta pessoal do usuário, sem exigir MySQL, Docker ou scripts SQL.
@@ -107,7 +107,7 @@ public final class BancoDados {
                     + ";LOCK_TIMEOUT=10000";
         } catch (Exception e) {
             throw new SQLException(
-                    "Não foi possível preparar a pasta local de dados do Horizon Earth.", e);
+                    "Não foi possível preparar a pasta local de dados do HorizonSoftware.", e);
         }
     }
 }

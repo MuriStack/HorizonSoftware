@@ -54,7 +54,7 @@ final class PainelMarca {
         }
 
         boolean jaVisivel = palco.isShowing();
-        palco.setTitle("Horizon Earth");
+        palco.setTitle("HorizonSoftware");
         palco.setScene(cena);
         palco.setMinWidth(800);
         palco.setMinHeight(560);
